@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fun Website Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --text-color: #334155;
+            --heading-color: #0f172a;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --accent-blue: #2563eb;
+            --accent-pink: #ec4899;
+            --accent-green: #16a34a;
+            --accent-orange: #f97316;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            overflow-x: hidden;
+        }
+        h1, h2, h3 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--heading-color);
+        }
+
+        /* Hub Page Styles */
+        #hub-page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 4rem 2rem;
+        }
+        #hub-page h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            color: var(--heading-color);
+        }
+        #hub-page p {
+            color: #64748b;
+            margin-bottom: 4rem;
+            font-size: 1.2rem;
+            text-align: center;
+        }
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            width: 100%;
+            max-width: 1400px;
+        }
+        .project-link-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            display: block;
+            text-decoration: none;
+            color: var(--text-color);
+            overflow: hidden;
+            position: relative;
+            height: 220px;
+        }
+        .project-link-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        /* Color rotation on hover */
+        .projects-grid > a:nth-child(4n+1):hover { border-color: var(--accent-blue); }
+        .projects-grid > a:nth-child(4n+2):hover { border-color: var(--accent-pink); }
+        .projects-grid > a:nth-child(4n+3):hover { border-color: var(--accent-green); }
+        .projects-grid > a:nth-child(4n+4):hover { border-color: var(--accent-orange); }
+
+        .card-content, .card-preview {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            transition: opacity 0.4s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+            box-sizing: border-box;
+        }
+        .project-link-card .card-preview {
+            opacity: 0;
+        }
+        .project-link-card:hover .card-content {
+            opacity: 0;
+        }
+        .project-link-card:hover .card-preview {
+            opacity: 1;
+        }
+        .card-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .project-link-card h2 {
+            font-size: 1.6rem;
+            margin: 0 0 0.5rem 0;
+            color: var(--heading-color);
+        }
+        .project-link-card p {
+            color: #64748b;
+            font-size: 1rem;
+            margin: 0;
+        }
+        .external-link-icon {
+            display: inline-block;
+            margin-left: 0.5rem;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hub Page -->
+    <main id="hub-page">
+        <h1>The Fun Website Hub</h1>
+        <p>A curated collection of the web's most interesting and interactive sites.</p>
+        <div class="projects-grid">
+            
+            <a href="https://earth.nullschool.net/" target="_blank" class="project-link-card">
+                <div class="card-content"><h2>Earth <i data-lucide="arrow-up-right" class="external-link-icon"></i></h2><p>Mesmerizing, live visualization of global weather patterns.</p></div>
+                <div class="card-preview"><img src="https://placehold.co/400x250/2563eb/ffffff?text=Live+Weather+GIF" alt="Preview of Earth"></div>
+            </a>
+            
+            <a href="https://pointerpointer.com/" target="_blank" class="project-link-card">
+                <div class="card-content"><h2>Pointer Pointer <i data-lucide="arrow-up-right" class="external-link-icon"></i></h2><p>Finds a photo of someone pointing exactly at your cursor.</p></div>
+                <div class="card-preview"><img src="https://placehold.co/400x250/f59e0b/000000?text=Animated+Preview" alt="Preview of Pointer Pointer"></div>
+            </a>
+
+            <a href="https://www.flightradar24.com/" target="_blank" class="project-link-card">
+                <div class="card-content"><h2>Flight Radar 24 <i data-lucide="arrow-up-right" class="external-link-icon"></i></h2><p>Watch commercial airplanes fly around the world in real-time.</p></div>
+                <div class="card-preview"><img src="https://placehold.co/400x250/f59e0b/000000?text=Live+Flights+GIF" alt="Preview of Flight Radar 24"></div>
+            </a>
+
+            <a href="https://www.theuselessweb.com/" target="_blank" class="project-link-card">
+                <div class="card-content"><h2>The Useless Web <i data-lucide="arrow-up-right" class="external-link-icon"></i></h2><p>Takes you to a different useless, but fun, website every time.</p></div>
+                <div class="card-preview"><img src="https://placehold.co/400x250/ec4899/ffffff?text=Click+Me!" alt="Preview of The Useless Web"></div>
+            </a>
+
+            <a href="https://www.marinetraffic.com/" target="_blank" class="project-link-card">
+                <div class="card-content"><h2>Marine Traffic <i data-lucide="arrow-up-right" class="external-link-icon"></i></h2><p>Track cargo ships, tankers, and vessels across the globe.</p></div>
+                <div class="card-preview"><img src="https://placehold.co/400x250/0284c7/ffffff?text=Live+Ships+GIF" alt="Preview of Marine Traffic"></div>
+            </a>
+
+             <a href="https://www.geoguessr.com/" target="_blank" class="project-link-card">
+                <div class="card-content"><h2>GeoGuessr <i data-lucide="arrow-up-right" class="external-link-icon"></i></h2><p>Drops you somewhere in the world on Google Maps. Guess where you are!</p></div>
+                <div class="card-preview"><img src="https://placehold.co/400x250/22c55e/ffffff?text=Explore+GIF" alt="Preview of GeoGuessr"></div>
+            </a>
+            
+            <a href="https://www.mapchart.net/" target="_blank" class="project-link-card">
+                <div class="card-content"><h2>MapChart <i data-lucide="arrow-up-right" class="external-link-icon"></i></h2><p>Create your own custom maps for presentations or fun.</p></div>
+                <div class="card-preview"><img src="https://placehold.co/400x250/ef4444/ffffff?text=Create+Maps+GIF" alt="Preview of MapChart"></div>
+            </a>
+
+            <a href="https://www.staggeringbeauty.com/" target="_blank" class="project-link-card">
+                <div class="card-content"><h2>Staggering Beauty <i data-lucide="arrow-up-right" class="external-link-icon"></i></h2><p>A wiggling worm... with a surprise. (Shake vigorously!)</p></div>
+                <div class="card-preview"><img src="https://placehold.co/400x250/000000/ffffff?text=Warning:+Flashing" alt="Preview of Staggering Beauty"></div>
+            </a>
+
+            <a href="https://informationisbeautiful.net/" target="_blank" class="project-link-card">
+                <div class="card-content"><h2>Information is Beautiful <i data-lucide="arrow-up-right" class="external-link-icon"></i></h2><p>Stunning and insightful data visualizations on every topic.</p></div>
+                <div class="card-preview"><img src="https://placehold.co/400x250/8b5cf6/ffffff?text=Data+Viz+GIF" alt="Preview of Information is Beautiful"></div>
+            </a>
+
+            <a href="https://www.onezoom.org/" target="_blank" class="project-link-card">
+                <div class="card-content"><h2>OneZoom <i data-lucide="arrow-up-right" class="external-link-icon"></i></h2><p>An interactive fractal map of the entire tree of life.</p></div>
+                <div class="card-preview"><img src="https://placehold.co/400x250/16a34a/ffffff?text=Tree+of+Life+GIF" alt="Preview of OneZoom"></div>
+            </a>
+            
+            <a href="https://htwins.net/scale2/" target="_blank" class="project-link-card">
+                <div class="card-content"><h2>The Scale of the Universe <i data-lucide="arrow-up-right" class="external-link-icon" style="width: 1rem; height: 1rem;"></i></h2><p>Scroll from a quark to the entire observable universe.</p></div>
+                <div class="card-preview"><img src="https://placehold.co/400x250/ffffff/000000?text=Zoom+In+and+Out" alt="Preview of Scale of the Universe"></div>
+            </a>
+
+            <a href="https://www.myretrotvs.com/" target="_blank" class="project-link-card">
+                <div class="card-content"><h2>My Retro TVs <i data-lucide="arrow-up-right" class="external-link-icon"></i></h2><p>Travel through time by watching TV from the 60s, 70s, 80s, and 90s.</p></div>
+                <div class="card-preview"><img src="https://placehold.co/400x250/475569/ffffff?text=Retro+TVs+GIF" alt="Preview of My Retro TVs"></div>
+            </a>
+
+            <a href="https://worldwidetelescope.org/" target="_blank" class="project-link-card">
+                <div class="card-content"><h2>WorldWide Telescope <i data-lucide="arrow-up-right" class="external-link-icon"></i></h2><p>Explore the universe with this virtual telescope from Microsoft.</p></div>
+                <div class="card-preview"><img src="https://placehold.co/400x250/020617/ffffff?text=Explore+Space+GIF" alt="Preview of WorldWide Telescope"></div>
+            </a>
+            
+            <a href="https://line-mode.cern.ch/www/hypertext/WWW/TheProject.html" target="_blank" class="project-link-card">
+                <div class="card-content"><h2>First Website <i data-lucide="arrow-up-right" class="external-link-icon"></i></h2><p>A live replica of the very first website, from 1991.</p></div>
+                <div class="card-preview"><img src="https://placehold.co/400x250/000000/ffffff?text=WWW" alt="Preview of the first website"></div>
+            </a>
+
+            <a href="https://rooms.xyz/" target="_blank" class="project-link-card">
+                <div class="card-content"><h2>Rooms.xyz <i data-lucide="arrow-up-right" class="external-link-icon"></i></h2><p>Create and explore tiny, interactive, pixelated 3D rooms.</p></div>
+                <div class="card-preview"><img src="https://placehold.co/400x250/a21caf/ffffff?text=Create+Rooms+GIF" alt="Preview of Rooms.xyz"></div>
+            </a>
+
+             <a href="https://homicide.igarape.org.br/" target="_blank" class="project-link-card">
+                <div class="card-content"><h2>Homicide Monitor <i data-lucide="arrow-up-right" class="external-link-icon"></i></h2><p>A sobering but important visualization of homicide data.</p></div>
+                <div class="card-preview"><img src="https://placehold.co/400x250/dc2626/ffffff?text=Data+Map+GIF" alt="Preview of Homicide Monitor"></div>
+            </a>
+        </div>
+    </main>
+    
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
+
